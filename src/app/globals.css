@@ -1,26 +1,191 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="0"] {
+  --bg: #0a0a0a;
+  --text: #f5f5f5;
+  --text-secondary: rgba(245, 245, 245, 0.5);
+  --accent-a: #818cf8;
+  --accent-b: #34d399;
+  --accent-c: #f472b6;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+[data-theme="1"] {
+  --bg: #0a0a0a;
+  --text: #f5f5f5;
+  --text-secondary: rgba(245, 245, 245, 0.5);
+  --accent-a: #f59e0b;
+  --accent-b: #ef4444;
+  --accent-c: #8b5cf6;
+}
+
+[data-theme="2"] {
+  --bg: #0f172a;
+  --text: #f5f5f5;
+  --text-secondary: rgba(245, 245, 245, 0.5);
+  --accent-a: #38bdf8;
+  --accent-b: #22d3ee;
+  --accent-c: #a78bfa;
+}
+
+[data-theme="3"] {
+  --bg: #18181b;
+  --text: #f5f5f5;
+  --text-secondary: rgba(245, 245, 245, 0.5);
+  --accent-a: #fb7185;
+  --accent-b: #facc15;
+  --accent-c: #4ade80;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-secondary);
+  --color-accent-a: var(--accent-a);
+  --color-accent-b: var(--accent-b);
+  --color-accent-c: var(--accent-c);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+/* Background grid */
+.bg-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, black 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, black 55%, transparent 100%);
+}
+
+/* Animations */
+@keyframes revealUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 0% center;
+  }
+  to {
+    background-position: 300% center;
+  }
+}
+
+@keyframes drift1 {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(80px, -40px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes drift2 {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-60px, 50px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes drift3 {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(40px, 70px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.animate-reveal-up {
+  animation: revealUp 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-down {
+  animation: fadeDown 0.8s ease-out both;
+}
+
+.animate-blink {
+  animation: blink 2s infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 6s linear infinite;
+}
+
+.animate-drift-1 {
+  animation: drift1 20s ease-in-out infinite;
+}
+
+.animate-drift-2 {
+  animation: drift2 25s ease-in-out infinite;
+}
+
+.animate-drift-3 {
+  animation: drift3 30s ease-in-out infinite;
+}
+
+.text-gradient {
+  background: linear-gradient(
+    90deg,
+    var(--accent-a),
+    var(--accent-b),
+    var(--accent-c)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
