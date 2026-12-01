@@ -5,7 +5,7 @@ import { signIn, useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import { Background } from '@/components/background'
-import { Link } from 'next/link'
+import Link from 'next/link'
 
 export default function LoginPage() {
   const { status } = useSession()

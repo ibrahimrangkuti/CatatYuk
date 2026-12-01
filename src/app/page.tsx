@@ -1,5 +1,5 @@
 import { Background } from "@/components/background"
-import { Link } from "next/link"
+import Link from "next/link"
 
 export default function Home() {
   return (
