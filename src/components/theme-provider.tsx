@@ -19,7 +19,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const toggleTheme = () => {
     const current = theme ?? '0'
-    const next = ((Number(current) + 1) % 4) as '0' | '1' | '2' | '3'
+    const next = (String((Number(current) + 1) % 4)) as '0' | '1' | '2' | '3'
     setTheme(next)
   }
 
